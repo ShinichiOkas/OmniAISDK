@@ -341,6 +341,86 @@ def test_in_band_errors() -> None:
         list(make(OpenRouterChatAdapter).stream([ChatMessage.user("x")]))
 
 
+def _choice_error_body(error) -> dict:
+    # OpenRouter: 振り分け先の失敗を HTTP 200・choices[0].error・finish_reason "error" で返す
+    return {
+        "id": "gen-err",
+        "choices": [
+            {
+                "index": 0,
+                "message": {"role": "assistant", "content": ""},
+                "finish_reason": "error",
+                "error": error,
+            }
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    ("error", "exc", "words"),
+    [
+        (
+            {"code": 502, "message": "Upstream timed out", "metadata": {"provider_name": "Chutes"}},
+            ProviderOverloadedError,
+            ["Upstream timed out", "code=502", "upstream=Chutes", "finish_reason=error"],
+        ),
+        (
+            {"code": 429, "message": "rate limited upstream"},
+            RateLimitError,
+            ["rate limited upstream", "code=429"],
+        ),
+        ({"code": "server_error", "message": "boom"}, ProviderOverloadedError, ["boom", "code=server_error"]),
+        ("plain text failure", ProviderOverloadedError, ["plain text failure"]),
+    ],
+)
+@respx.mock
+def test_in_band_error_in_choices_is_raised_not_an_empty_reply(error, exc, words) -> None:
+    url = "https://openrouter.ai/api/v1/chat/completions"
+    respx.post(url).mock(return_value=httpx.Response(200, json=_choice_error_body(error)))
+    with pytest.raises(exc) as info:
+        make(OpenRouterChatAdapter, retry=RetryPolicy(max_attempts=1)).generate([ChatMessage.user("x")])
+    for word in words:
+        assert word in str(info.value)
+    assert info.value.provider == "openrouter"
+
+
+@respx.mock
+def test_in_band_error_in_choices_of_a_stream() -> None:
+    url = "https://openrouter.ai/api/v1/chat/completions"
+    bad = {
+        "id": "gen-1",
+        "choices": [
+            {
+                "index": 0,
+                "delta": {},
+                "finish_reason": "error",
+                "error": {"code": 503, "message": "no capacity"},
+            }
+        ],
+    }
+    respx.post(url).mock(return_value=httpx.Response(200, content=sse(bad)))
+    with pytest.raises(ProviderOverloadedError) as info:
+        list(make(OpenRouterChatAdapter, retry=RetryPolicy(max_attempts=1)).stream([ChatMessage.user("x")]))
+    assert "no capacity" in str(info.value) and "code=503" in str(info.value)
+
+
+@respx.mock
+def test_choices_without_error_are_still_a_reply() -> None:
+    url = "https://openrouter.ai/api/v1/chat/completions"
+    body = completion("fine")
+    body["choices"][0]["error"] = None
+    body["choices"].append(
+        {
+            "index": 1,
+            "message": {"content": ""},
+            "finish_reason": "error",
+            "error": {"code": 500, "message": "other choice"},
+        }
+    )
+    respx.post(url).mock(return_value=httpx.Response(200, json=body))
+    assert make(OpenRouterChatAdapter).generate([ChatMessage.user("x")]).content == "fine"
+
+
 @respx.mock
 def test_stream_without_finish_is_error_and_without_done_is_ok() -> None:
     url = f"{LOCAL}/v1/chat/completions"

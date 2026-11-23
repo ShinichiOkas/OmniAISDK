@@ -257,11 +257,42 @@ def _reasoning(msg: Mapping[str, Any]) -> str | None:
 def _in_band_error(data: Mapping[str, Any], provider: str, model: str | None) -> OmniError | None:
     err = data.get("error")
     if not err:
-        return None
+        return _choice_error(data, provider, model)
     status = 500
     if isinstance(err, dict) and isinstance(err.get("code"), int):
         status = err["code"]
     return map_error(status, json.dumps(data).encode(), {}, model, provider=provider)
+
+
+def _choice_error(data: Mapping[str, Any], provider: str, model: str | None) -> OmniError | None:
+    """``choices[0].error`` の失敗（HTTP 200・``finish_reason: "error"``）。
+
+    OpenRouter は振り分け先の失敗をこう返す。見逃すと本文の無い応答に化ける。
+    コードと文を例外の文に載せ、コードが数ならその HTTP の状態として分ける。
+    """
+    choices = data.get("choices")
+    if not isinstance(choices, list):
+        return None
+    choice = next((c for c in choices if isinstance(c, dict) and c.get("index", 0) == 0), None)
+    if choice is None:
+        return None
+    err = choice.get("error")
+    if not err:
+        return None
+    if not isinstance(err, dict):
+        err = {"message": str(err)}
+    code = err.get("code")
+    status = code if isinstance(code, int) and 400 <= code <= 599 else 500
+    text = str(err.get("message") or "error in choices[0]")
+    meta = err.get("metadata")
+    upstream = meta.get("provider_name") if isinstance(meta, dict) else None
+    detail = [f"code={code}"] if code not in (None, "") else []
+    if upstream:
+        detail.append(f"upstream={upstream}")
+    detail.append(f"finish_reason={choice.get('finish_reason')}")
+    message = f"{text} (choices[0].error: {', '.join(detail)})"
+    body = {"error": {"message": message, "code": code}}
+    return map_error(status, json.dumps(body).encode(), {}, model, provider=provider)
 
 
 def parse_chat_response(data: Mapping[str, Any], req: ChatRequest, *, provider: str) -> ChatResponse:
