@@ -8,6 +8,10 @@
 - **寸法の表を持たない。** ``size`` は呼び出し側が引数で渡す（モデルごとに使える寸法は違う）
 - 環境変数での割り当ては ``OMNI_IMAGE_PROVIDER=openai-compatible`` と ``OMNI_IMAGE_BASE_URL``
   （:mod:`omni_ai.env_overlay`）
+- 同じ形を話すクラウド: ``AgnesImageAdapter``（Agnes AI）・``XAIImageAdapter``（xAI）。違うのは既定の接続先・
+  キー（会話と同じ ``OMNI_<P>_API_KEY``／各社の環境変数／secrets.toml）・寸法の扱い・
+  画像モデルの一覧の口だけ。
+  プロバイダーの一覧は :data:`omni_ai.settings.IMAGE_PROVIDERS`
 """
 
 from __future__ import annotations
@@ -21,11 +25,13 @@ from typing import Any, ClassVar
 import httpx
 
 from ...capabilities import ImageCapability
-from ...exceptions import InvalidRequestError, OmniError
+from ...config import resolve_setting
+from ...exceptions import AuthenticationError, InvalidRequestError, OmniError
+from ...settings import IMAGE_PROVIDERS
 from ...types import GeneratedImage, ImageResponse, ResponseMeta
 from ._service import OpenAICompatibleServiceBase, provider_namespace_options
 
-__all__ = ["OpenAICompatibleImageAdapter"]
+__all__ = ["AgnesImageAdapter", "OpenAICompatibleImageAdapter", "XAIImageAdapter"]
 
 logger = logging.getLogger("omni_ai")
 
@@ -212,3 +218,113 @@ class OpenAICompatibleImageAdapter(OpenAICompatibleServiceBase, ImageCapability)
         if not resp.is_success:
             raise self._async._error_from_response(resp, resp.content, self._map_error)
         return resp
+
+
+# ---------------------------------------------------------------------- クラウドの画像の口
+
+
+def _model_ids(data: Any) -> list[str]:
+    """``{"data": [{"id"}]}``（OpenAI の ``/models``）か ``{"models": [{"id"}]}``（xAI）から
+    モデル名を順に取る。"""
+    items: Any = None
+    if isinstance(data, dict):
+        items = data.get("data") if isinstance(data.get("data"), list) else data.get("models")
+    if not isinstance(items, list):
+        return []
+    out: list[str] = []
+    for item in items:
+        mid = item.get("id") if isinstance(item, dict) else None
+        if isinstance(mid, str) and mid and mid not in out:
+            out.append(mid)
+    return out
+
+
+class HostedImageAdapter(OpenAICompatibleImageAdapter):
+    """既定の接続先とキーを持つ、OpenAI 互換の画像の口のクラウド（サブクラスが表を差し替える）。
+
+    - 接続先: 引数 → ``OMNI_<P>_BASE_URL`` → ``[<p>] base_url`` → ``default_base_url``
+    - キー: 引数 → ``OMNI_<P>_API_KEY`` → 各社の環境変数 → secrets.toml。無ければ ``AuthenticationError``
+    - モデル: 引数 → ``default_model=`` → ``default_image_model``
+    - ``size`` が空なら送らない。``send_size = False`` のプロバイダーは送らない（効かない・弾かれる）
+    - ``list_models()``: その場で ``models_path`` を引き、画像のモデルだけを返す（課金なし）
+    """
+
+    default_base_url: ClassVar[str] = ""
+    default_image_model: ClassVar[str] = ""
+    #: 確かめたモデル（ネットに出ない一覧。設定の選択肢などに使う）
+    known_models: ClassVar[tuple[str, ...]] = ()
+    models_path: ClassVar[str] = "/models"
+    #: ``list_models`` がモデル名のこの頭で画像のモデルを選ぶ（空なら全部）
+    image_model_prefix: ClassVar[str] = ""
+    send_size: ClassVar[bool] = True
+    key_hint: ClassVar[str] = ""
+
+    def __init__(
+        self,
+        *,
+        base_url: str | None = None,
+        api_key: str | None = None,
+        default_model: str | None = None,
+        **kwargs: Any,
+    ) -> None:
+        name = self.provider_name
+        url = resolve_setting(name, "base_url", base_url, default=self.default_base_url).value
+        key = resolve_setting(name, "api_key", api_key).value
+        if not key:
+            raise AuthenticationError(f"{name} API key not found ({self.key_hint})", provider=name)
+        super().__init__(
+            base_url=url,
+            api_key=key,
+            default_model=default_model or self.default_image_model or None,
+            **kwargs,
+        )
+
+    def _build_body(
+        self, prompt: str, model: str | None, size: str, n: int, provider_options: dict[str, Any]
+    ) -> tuple[dict[str, Any], str | None]:
+        body, resolved = super()._build_body(prompt, model, size, n, provider_options)
+        if "size" in body and (not body["size"] or not self.send_size):
+            if body["size"]:
+                logger.debug("%s image: size %r is not sent (unsupported)", self.provider_name, body["size"])
+            del body["size"]
+        return body, resolved
+
+    def _image_models(self, data: Any) -> list[str]:
+        ids = _model_ids(data)
+        prefix = self.image_model_prefix
+        return [m for m in ids if m.startswith(prefix)] if prefix else ids
+
+    def list_models(self) -> list[str]:
+        """画像のモデルの名前（その場で引く・応答の順）。"""
+        result = self._sync.request("GET", self.models_path)
+        return self._image_models(self._json(result))
+
+    async def alist_models(self) -> list[str]:
+        result = await self._async.request("GET", self.models_path)
+        return self._image_models(self._json(result))
+
+
+class AgnesImageAdapter(HostedImageAdapter):
+    """Agnes AI。``GET /v1/models`` の ``agnes-image-*`` が画像のモデル。``POST /v1/images/generations`` は
+    ``b64_json`` を返す（2026-11-23 実測）。"""
+
+    provider_name: ClassVar[str] = "agnes"
+    default_base_url: ClassVar[str] = "https://apihub.agnes-ai.com/v1"
+    default_image_model: ClassVar[str] = IMAGE_PROVIDERS["agnes"].default_model
+    known_models: ClassVar[tuple[str, ...]] = IMAGE_PROVIDERS["agnes"].known_models
+    image_model_prefix: ClassVar[str] = "agnes-image-"
+    key_hint: ClassVar[str] = "api_key=, OMNI_AGNES_API_KEY, AGNES_API_KEY or [agnes] api_key in secrets.toml"
+
+
+class XAIImageAdapter(HostedImageAdapter):
+    """xAI（Grok Imagine）。画像のモデルの一覧は ``GET /v1/image-generation-models``（2026-11-23 実測:
+    ``grok-imagine-image``・``grok-imagine-image-2.0``）。``size`` は受け付けないので送らない
+    （縦横比は ``provider_options={"xai": {"aspect_ratio": "16:9"}}``）。"""
+
+    provider_name: ClassVar[str] = "xai"
+    default_base_url: ClassVar[str] = "https://api.x.ai/v1"
+    default_image_model: ClassVar[str] = IMAGE_PROVIDERS["xai"].default_model
+    known_models: ClassVar[tuple[str, ...]] = IMAGE_PROVIDERS["xai"].known_models
+    models_path: ClassVar[str] = "/image-generation-models"
+    send_size: ClassVar[bool] = False
+    key_hint: ClassVar[str] = "api_key=, OMNI_XAI_API_KEY, XAI_API_KEY or [xai] api_key in secrets.toml"

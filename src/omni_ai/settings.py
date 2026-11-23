@@ -22,6 +22,7 @@ from .compat import PlatformCompat
 
 __all__ = [
     "CHAT_PROVIDERS",
+    "IMAGE_PROVIDERS",
     "ApiConnection",
     "AudioSection",
     "ChatProviderInfo",
@@ -29,17 +30,20 @@ __all__ = [
     "ClientSection",
     "ConfigIssue",
     "EmbeddingSection",
+    "ImageProviderInfo",
     "ImageSection",
     "OmniConfig",
     "SearchSection",
     "config_dir",
     "config_path",
+    "create_image_adapter",
     "dump_toml",
     "load_config",
     "load_secrets",
     "save_config",
     "save_secrets",
     "secrets_path",
+    "supports_image",
     "validate_files",
 ]
 
@@ -82,6 +86,65 @@ CHAT_PROVIDERS: dict[str, ChatProviderInfo] = {
         "mlx-lm（ローカル・Apple Silicon の Mac 専用）", model_example="mlx-community/gemma-4-e2b-it-4bit"
     ),
 }
+
+
+@dataclass(frozen=True)
+class ImageProviderInfo:
+    """画像を作れるプロバイダー（キーは会話と同じ。``CHAT_PROVIDERS`` の同じ名前のキーを使う）。"""
+
+    label: str
+    adapter: str  # "<モジュール>:<型>"（``create_image_adapter`` が使うときに import する）
+    default_model: str
+    # 確かめたモデル（ネットに出ない一覧）。その場の一覧は adapter の list_models()
+    known_models: tuple[str, ...]
+
+
+IMAGE_PROVIDERS: dict[str, ImageProviderInfo] = {
+    "agnes": ImageProviderInfo(
+        "Agnes AI",
+        "omni_ai.providers.openai_compatible.image:AgnesImageAdapter",
+        "agnes-image-2.5-flash",
+        ("agnes-image-2.5-flash", "agnes-image-2.1-flash", "agnes-image-2.0-flash"),
+    ),
+    "xai": ImageProviderInfo(
+        "xAI（Grok Imagine）",
+        "omni_ai.providers.openai_compatible.image:XAIImageAdapter",
+        "grok-imagine-image",
+        ("grok-imagine-image", "grok-imagine-image-2.0"),
+    ),
+    "gemini": ImageProviderInfo(
+        "Gemini（Imagen・Gemini の画像モデル）",
+        "omni_ai.providers.gemini.image:GeminiImageAdapter",
+        "gemini-2.5-flash-image",
+        (
+            "gemini-2.5-flash-image",
+            "imagen-4.0-generate-001",
+            "imagen-4.0-fast-generate-001",
+            "imagen-4.0-ultra-generate-001",
+        ),
+    ),
+}
+
+
+def supports_image(provider: str) -> bool:
+    """そのプロバイダーが画像を作れるか（``IMAGE_PROVIDERS`` に載っているか）。"""
+    return provider in IMAGE_PROVIDERS
+
+
+def create_image_adapter(provider: str, **kwargs: Any) -> Any:
+    """``IMAGE_PROVIDERS`` の名前 → 画像の口（``ImageCapability``）。``kwargs`` はアダプターへそのまま渡す。
+
+    未知の名前は ``ValueError``。キーが無ければアダプターが ``AuthenticationError``。
+    """
+    info = IMAGE_PROVIDERS.get(provider)
+    if info is None:
+        known = ", ".join(IMAGE_PROVIDERS)
+        raise ValueError(f"no image generation for provider {provider!r} (known: {known})")
+    import importlib
+
+    module, _, name = info.adapter.partition(":")
+    cls = getattr(importlib.import_module(module), name)
+    return cls(**kwargs)
 
 
 class _Strict(BaseModel):

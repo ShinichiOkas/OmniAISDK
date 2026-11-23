@@ -127,6 +127,10 @@ omni-ai doctor     # 環境の診断
 
 接続先の API キーは従来どおり `OMNI_<PROVIDER>_API_KEY`（例: `OMNI_OPENAI_COMPATIBLE_API_KEY`）または各プロバイダ標準の環境変数。
 
+クラウドの画像生成（会話と同じ API キーで動く）は `omni_ai.settings.IMAGE_PROVIDERS`（`agnes`・`xai`・`gemini`）。
+`supports_image(name)` で画像を作れるか、`create_image_adapter(name, api_key=…)` で口（`ImageCapability`）を作り、
+`IMAGE_PROVIDERS[name].known_models`（確かめたモデル）か口の `list_models()`（その場で引く・課金なし）でモデルを選ぶ。
+
 #### 例: OpenAI 互換の前段プロキシへ向ける
 
 PowerShell（Windows）::
