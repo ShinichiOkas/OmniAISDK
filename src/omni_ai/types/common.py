@@ -17,6 +17,8 @@ class Usage(BaseModel):
     cached_tokens: int = 0
     reasoning_tokens: int = 0
     total_tokens: int = 0
+    # 口が値を推定で返したとき True（OpenAI 互換の usage.estimated）。実数・不明は None
+    estimated: bool | None = None
 
 
 class ResponseMeta(BaseModel):

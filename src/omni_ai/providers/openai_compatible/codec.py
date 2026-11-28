@@ -245,6 +245,8 @@ def _usage(raw: Mapping[str, Any] | None) -> Usage:
         cached_tokens=int(p_details.get("cached_tokens") or 0),
         reasoning_tokens=reasoning,
         total_tokens=int(raw.get("total_tokens") or prompt + completion),
+        # 口が推定値を返したときだけ True（ellm-proxy など）。偽・無しは None のまま
+        estimated=True if raw.get("estimated") is True else None,
     )
 
 
@@ -404,7 +406,11 @@ class OpenAICompatibleStreamState:
                 break
             self.request_id = self.request_id or obj.get("id")
             if obj.get("usage"):
+                was_estimated = self.usage is not None and self.usage.estimated is True
                 self.usage = _usage(obj["usage"])
+                if was_estimated:
+                    # 1 回でも推定値が届いたら、後の usage が実数でも推定として扱う
+                    self.usage.estimated = True
             for choice in obj.get("choices") or []:
                 if choice.get("index", 0) != 0:
                     continue

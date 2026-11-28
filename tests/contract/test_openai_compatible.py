@@ -229,6 +229,38 @@ def test_stream_assembles_tool_call_fragments(cls, base, fmt) -> None:
     assert sent["stream"] is True and sent["stream_options"] == {"include_usage": True}
 
 
+# ---------------------------------------------------------------------------- usage.estimated
+
+ESTIMATED = {"prompt_tokens": 3, "completion_tokens": 25, "total_tokens": 28, "estimated": True}
+
+
+@respx.mock
+def test_usage_estimated_passes_through_non_stream() -> None:
+    respx.post(f"{LOCAL}/v1/chat/completions").mock(
+        return_value=httpx.Response(200, json=completion(usage=dict(ESTIMATED)))
+    )
+    u = make(OpenAICompatibleChatAdapter).generate([ChatMessage.user("hi")]).meta.usage
+    assert u.estimated is True
+    assert (u.prompt_tokens, u.completion_tokens, u.total_tokens) == (3, 25, 28)
+
+
+@respx.mock
+def test_usage_estimated_passes_through_stream_usage_only_chunk() -> None:
+    body = sse(chunk({"content": "OK"}), chunk({}, finish="stop"), chunk({}, usage=dict(ESTIMATED)))
+    respx.post(f"{LOCAL}/v1/chat/completions").mock(return_value=httpx.Response(200, content=body))
+    events = list(make(OpenAICompatibleChatAdapter).stream([ChatMessage.user("hi")]))
+    u = events[-1].response.meta.usage
+    assert u.estimated is True and u.total_tokens == 28
+
+
+@respx.mock
+def test_usage_without_estimated_key_is_none() -> None:
+    respx.post(f"{LOCAL}/v1/chat/completions").mock(return_value=httpx.Response(200, json=completion()))
+    u = make(OpenAICompatibleChatAdapter).generate([ChatMessage.user("hi")]).meta.usage
+    assert u.estimated is None
+    assert "estimated" not in u.model_dump(exclude_none=True)
+
+
 @pytest.mark.parametrize(("cls", "base", "fmt"), CASES, ids=IDS)
 @respx.mock
 async def test_async_paths(cls, base, fmt) -> None:
