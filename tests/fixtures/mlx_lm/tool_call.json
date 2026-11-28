@@ -1,0 +1,156 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "東京の天気を調べて"
+  }
+ ],
+ "think": false,
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "get_weather",
+    "description": "Get current weather for a city",
+    "parameters": {
+     "properties": {
+      "city": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "city"
+     ],
+     "type": "object"
+    }
+   }
+  }
+ ],
+ "prompt": "<bos><|turn>system\n<|tool>declaration:get_weather{description:<|\"|>Get current weather for a city<|\"|>,parameters:{properties:{city:{type:<|\"|>STRING<|\"|>}},required:[<|\"|>city<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|><turn|>\n<|turn>user\n東京の天気を調べて<turn|>\n<|turn>model\n",
+ "think_markers": [
+  "<|channel>thought",
+  "<channel|>"
+ ],
+ "tool_markers": [
+  "<|tool_call>",
+  "<tool_call|>"
+ ],
+ "images": 0,
+ "chunks": [
+  {
+   "text": "<|tool_call>",
+   "prompt_tokens": 62,
+   "generation_tokens": 1,
+   "finish_reason": null
+  },
+  {
+   "text": "call",
+   "prompt_tokens": 62,
+   "generation_tokens": 2,
+   "finish_reason": null
+  },
+  {
+   "text": ":",
+   "prompt_tokens": 62,
+   "generation_tokens": 3,
+   "finish_reason": null
+  },
+  {
+   "text": "get",
+   "prompt_tokens": 62,
+   "generation_tokens": 4,
+   "finish_reason": null
+  },
+  {
+   "text": "_",
+   "prompt_tokens": 62,
+   "generation_tokens": 5,
+   "finish_reason": null
+  },
+  {
+   "text": "weather",
+   "prompt_tokens": 62,
+   "generation_tokens": 6,
+   "finish_reason": null
+  },
+  {
+   "text": "{",
+   "prompt_tokens": 62,
+   "generation_tokens": 7,
+   "finish_reason": null
+  },
+  {
+   "text": "city",
+   "prompt_tokens": 62,
+   "generation_tokens": 8,
+   "finish_reason": null
+  },
+  {
+   "text": ":",
+   "prompt_tokens": 62,
+   "generation_tokens": 9,
+   "finish_reason": null
+  },
+  {
+   "text": "<|\"|>",
+   "prompt_tokens": 62,
+   "generation_tokens": 10,
+   "finish_reason": null
+  },
+  {
+   "text": "東京",
+   "prompt_tokens": 62,
+   "generation_tokens": 11,
+   "finish_reason": null
+  },
+  {
+   "text": "<|\"|>",
+   "prompt_tokens": 62,
+   "generation_tokens": 12,
+   "finish_reason": null
+  },
+  {
+   "text": "}",
+   "prompt_tokens": 62,
+   "generation_tokens": 13,
+   "finish_reason": null
+  },
+  {
+   "text": "<tool_call|>",
+   "prompt_tokens": 62,
+   "generation_tokens": 14,
+   "finish_reason": null
+  },
+  {
+   "text": "",
+   "prompt_tokens": 62,
+   "generation_tokens": 15,
+   "finish_reason": "stop"
+  }
+ ],
+ "tool_parses": {
+  "call:get_weather{city:<|\"|>東京<|\"|>}": [
+   {
+    "name": "get_weather",
+    "arguments": {
+     "city": "東京"
+    }
+   }
+  ]
+ },
+ "result": {
+  "content": "",
+  "reasoning": null,
+  "finish": "tool_calls",
+  "tool_calls": [
+   {
+    "name": "get_weather",
+    "arguments": {
+     "city": "東京"
+    },
+    "provider_state": {}
+   }
+  ]
+ },
+ "vision_loaded": true
+}

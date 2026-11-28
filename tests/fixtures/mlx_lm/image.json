@@ -1,0 +1,145 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "image"
+    },
+    {
+     "type": "text",
+     "text": "この画像に何が描かれていますか？一文で。"
+    }
+   ]
+  }
+ ],
+ "think": false,
+ "tools": null,
+ "prompt": "<bos><|turn>user\n<|image|>この画像に何が描かれていますか？一文で。<turn|>\n<|turn>model\n",
+ "think_markers": [
+  "<|channel>thought",
+  "<channel|>"
+ ],
+ "tool_markers": [
+  "<|tool_call>",
+  "<tool_call|>"
+ ],
+ "images": 1,
+ "chunks": [
+  {
+   "text": "この",
+   "prompt_tokens": 298,
+   "generation_tokens": 1,
+   "finish_reason": null
+  },
+  {
+   "text": "画像",
+   "prompt_tokens": 298,
+   "generation_tokens": 2,
+   "finish_reason": null
+  },
+  {
+   "text": "には",
+   "prompt_tokens": 298,
+   "generation_tokens": 3,
+   "finish_reason": null
+  },
+  {
+   "text": "、",
+   "prompt_tokens": 298,
+   "generation_tokens": 4,
+   "finish_reason": null
+  },
+  {
+   "text": "赤",
+   "prompt_tokens": 298,
+   "generation_tokens": 5,
+   "finish_reason": null
+  },
+  {
+   "text": "色の",
+   "prompt_tokens": 298,
+   "generation_tokens": 6,
+   "finish_reason": null
+  },
+  {
+   "text": "正",
+   "prompt_tokens": 298,
+   "generation_tokens": 7,
+   "finish_reason": null
+  },
+  {
+   "text": "方形",
+   "prompt_tokens": 298,
+   "generation_tokens": 8,
+   "finish_reason": null
+  },
+  {
+   "text": "と",
+   "prompt_tokens": 298,
+   "generation_tokens": 9,
+   "finish_reason": null
+  },
+  {
+   "text": "青",
+   "prompt_tokens": 298,
+   "generation_tokens": 10,
+   "finish_reason": null
+  },
+  {
+   "text": "色の",
+   "prompt_tokens": 298,
+   "generation_tokens": 11,
+   "finish_reason": null
+  },
+  {
+   "text": "円",
+   "prompt_tokens": 298,
+   "generation_tokens": 12,
+   "finish_reason": null
+  },
+  {
+   "text": "が",
+   "prompt_tokens": 298,
+   "generation_tokens": 13,
+   "finish_reason": null
+  },
+  {
+   "text": "描",
+   "prompt_tokens": 298,
+   "generation_tokens": 14,
+   "finish_reason": null
+  },
+  {
+   "text": "か",
+   "prompt_tokens": 298,
+   "generation_tokens": 15,
+   "finish_reason": null
+  },
+  {
+   "text": "れています",
+   "prompt_tokens": 298,
+   "generation_tokens": 16,
+   "finish_reason": null
+  },
+  {
+   "text": "。",
+   "prompt_tokens": 298,
+   "generation_tokens": 17,
+   "finish_reason": null
+  },
+  {
+   "text": "",
+   "prompt_tokens": 298,
+   "generation_tokens": 18,
+   "finish_reason": "stop"
+  }
+ ],
+ "result": {
+  "content": "この画像には、赤色の正方形と青色の円が描かれています。",
+  "reasoning": null,
+  "finish": "stop",
+  "tool_calls": []
+ },
+ "vision_loaded": true
+}

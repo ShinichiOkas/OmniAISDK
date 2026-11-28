@@ -19,6 +19,7 @@ omni-ai                          # メニュー方式のセットアップ（以
 | `mcp` | mcp SDK 2.x | MCP サーバーのツール | |
 | `audio` | edge-tts・faster-whisper | 音声合成・音声認識 | 合成の文章は Microsoft に送られる。認識のモデルは medium で約 1.5GB |
 | `mlx` | mlx-lm | Chat をプロセス内で（ローカル LLM） | **Apple Silicon の macOS 専用**（他の OS では何も入らない）。モデルは別に用意する（例: gemma-4-e2b-it-4bit で約 3.3GB） |
+| `mlx-vlm` | mlx-lm, mlx-vlm | 上に加えて画像入力（Gemma 4 などの画像を読めるモデル） | **Apple Silicon の macOS 専用**。依存が重い（opencv・datasets・mlx-audio など約 0.8GB）ので `mlx` と分けてある |
 
 ```bash
 pip install -e ".[local,search,docs,mcp,audio]"
@@ -112,7 +113,9 @@ providers = ["mlx-lm"]
 models = { mlx-lm = "~/models/gemma-4-e2b-it-4bit" }   # または "mlx-community/gemma-4-e2b-it-4bit"
 ```
 
-思考モードはモデルの既定に従います（Gemma 4 は既定で ON）。切るときは呼び出しごとに `provider_options` で `{"mlx-lm": {"think": False}}` を渡します。モデルが GPU に割り当てられるメモリ（16GB の Mac で約 12GB）より大きいと、生成の時点でメモリ不足のエラーになります。ツール呼び出し・構造化出力・画像入力はまだ使えません。
+思考モードはモデルの既定に従います（Gemma 4 は既定で ON）。切るときは呼び出しごとに `provider_options` で `{"mlx-lm": {"think": False}}` を渡します。モデルが GPU に割り当てられるメモリ（16GB の Mac で約 12GB）より大きいと、生成の時点でメモリ不足のエラーになります。ツール呼び出し（`tool_choice` は `"auto"` と `"none"` だけ）と構造化出力（`response_schema`。スキーマを指示して、受け取った後に検査）も使えます。
+
+画像を渡すには extras `mlx-vlm` を入れ、画像を読めるモデル（`config.json` に `vision_config` がある。Gemma 4 など）を使います。このときモデルは mlx-vlm で読み込まれ、メモリが少し増えます（gemma-4-e2b-it-4bit で 2.7GB → 4.2GB）。画像は bytes / `Path` / ファイルオブジェクトで渡します（URL は自動ではダウンロードしません）。
 
 API キーや接続先は、次の順で探します: 引数 → `OMNI_<PROVIDER>_<KEY>`（名前のハイフンは `_`。例: `OMNI_OLLAMA_CLOUD_API_KEY`）→ 各社の環境変数（`GEMINI_API_KEY` など）→ `secrets.toml` → `config.toml`。
 

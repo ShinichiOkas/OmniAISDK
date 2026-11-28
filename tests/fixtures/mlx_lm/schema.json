@@ -1,0 +1,189 @@
+{
+ "messages": [
+  {
+   "role": "system",
+   "content": "Reply with only a JSON object that matches this JSON Schema. No prose, no explanations, no code fences.\nJSON Schema:\n{\"properties\": {\"name\": {\"type\": \"string\"}, \"age\": {\"type\": \"integer\"}, \"hobbies\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}}, \"required\": [\"name\", \"age\", \"hobbies\"], \"type\": \"object\"}"
+  },
+  {
+   "role": "user",
+   "content": "山田太郎は35歳で釣りと将棋が好き。"
+  }
+ ],
+ "think": false,
+ "tools": null,
+ "prompt": "<bos><|turn>system\nReply with only a JSON object that matches this JSON Schema. No prose, no explanations, no code fences.\nJSON Schema:\n{\"properties\": {\"name\": {\"type\": \"string\"}, \"age\": {\"type\": \"integer\"}, \"hobbies\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}}, \"required\": [\"name\", \"age\", \"hobbies\"], \"type\": \"object\"}<turn|>\n<|turn>user\n山田太郎は35歳で釣りと将棋が好き。<turn|>\n<|turn>model\n",
+ "think_markers": [
+  "<|channel>thought",
+  "<channel|>"
+ ],
+ "tool_markers": [
+  "<|tool_call>",
+  "<tool_call|>"
+ ],
+ "images": 0,
+ "chunks": [
+  {
+   "text": "{\"",
+   "prompt_tokens": 114,
+   "generation_tokens": 1,
+   "finish_reason": null
+  },
+  {
+   "text": "name",
+   "prompt_tokens": 114,
+   "generation_tokens": 2,
+   "finish_reason": null
+  },
+  {
+   "text": "\":",
+   "prompt_tokens": 114,
+   "generation_tokens": 3,
+   "finish_reason": null
+  },
+  {
+   "text": " \"",
+   "prompt_tokens": 114,
+   "generation_tokens": 4,
+   "finish_reason": null
+  },
+  {
+   "text": "山田",
+   "prompt_tokens": 114,
+   "generation_tokens": 5,
+   "finish_reason": null
+  },
+  {
+   "text": "太郎",
+   "prompt_tokens": 114,
+   "generation_tokens": 6,
+   "finish_reason": null
+  },
+  {
+   "text": "\",",
+   "prompt_tokens": 114,
+   "generation_tokens": 7,
+   "finish_reason": null
+  },
+  {
+   "text": " \"",
+   "prompt_tokens": 114,
+   "generation_tokens": 8,
+   "finish_reason": null
+  },
+  {
+   "text": "age",
+   "prompt_tokens": 114,
+   "generation_tokens": 9,
+   "finish_reason": null
+  },
+  {
+   "text": "\":",
+   "prompt_tokens": 114,
+   "generation_tokens": 10,
+   "finish_reason": null
+  },
+  {
+   "text": " ",
+   "prompt_tokens": 114,
+   "generation_tokens": 11,
+   "finish_reason": null
+  },
+  {
+   "text": "3",
+   "prompt_tokens": 114,
+   "generation_tokens": 12,
+   "finish_reason": null
+  },
+  {
+   "text": "5",
+   "prompt_tokens": 114,
+   "generation_tokens": 13,
+   "finish_reason": null
+  },
+  {
+   "text": ",",
+   "prompt_tokens": 114,
+   "generation_tokens": 14,
+   "finish_reason": null
+  },
+  {
+   "text": " \"",
+   "prompt_tokens": 114,
+   "generation_tokens": 15,
+   "finish_reason": null
+  },
+  {
+   "text": "h",
+   "prompt_tokens": 114,
+   "generation_tokens": 16,
+   "finish_reason": null
+  },
+  {
+   "text": "obbies",
+   "prompt_tokens": 114,
+   "generation_tokens": 17,
+   "finish_reason": null
+  },
+  {
+   "text": "\":",
+   "prompt_tokens": 114,
+   "generation_tokens": 18,
+   "finish_reason": null
+  },
+  {
+   "text": " [\"",
+   "prompt_tokens": 114,
+   "generation_tokens": 19,
+   "finish_reason": null
+  },
+  {
+   "text": "釣り",
+   "prompt_tokens": 114,
+   "generation_tokens": 20,
+   "finish_reason": null
+  },
+  {
+   "text": "\",",
+   "prompt_tokens": 114,
+   "generation_tokens": 21,
+   "finish_reason": null
+  },
+  {
+   "text": " \"",
+   "prompt_tokens": 114,
+   "generation_tokens": 22,
+   "finish_reason": null
+  },
+  {
+   "text": "将",
+   "prompt_tokens": 114,
+   "generation_tokens": 23,
+   "finish_reason": null
+  },
+  {
+   "text": "棋",
+   "prompt_tokens": 114,
+   "generation_tokens": 24,
+   "finish_reason": null
+  },
+  {
+   "text": "\"]}",
+   "prompt_tokens": 114,
+   "generation_tokens": 25,
+   "finish_reason": null
+  },
+  {
+   "text": "",
+   "prompt_tokens": 114,
+   "generation_tokens": 26,
+   "finish_reason": "stop"
+  }
+ ],
+ "result": {
+  "content": "{\"name\": \"山田太郎\", \"age\": 35, \"hobbies\": [\"釣り\", \"将棋\"]}",
+  "reasoning": null,
+  "finish": "stop",
+  "tool_calls": []
+ },
+ "vision_loaded": true
+}

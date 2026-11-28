@@ -1,0 +1,190 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "東京の天気を調べて"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_1",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": {
+       "city": "東京"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "content": "{\"weather\": \"晴れ\", \"temp_c\": 18}",
+   "tool_call_id": "call_1",
+   "name": "get_weather"
+  }
+ ],
+ "think": false,
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "get_weather",
+    "description": "Get current weather for a city",
+    "parameters": {
+     "properties": {
+      "city": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "city"
+     ],
+     "type": "object"
+    }
+   }
+  }
+ ],
+ "prompt": "<bos><|turn>system\n<|tool>declaration:get_weather{description:<|\"|>Get current weather for a city<|\"|>,parameters:{properties:{city:{type:<|\"|>STRING<|\"|>}},required:[<|\"|>city<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|><turn|>\n<|turn>user\n東京の天気を調べて<turn|>\n<|turn>model\n<|tool_call>call:get_weather{city:<|\"|>東京<|\"|>}<tool_call|><|tool_response>response:get_weather{value:<|\"|>{\"weather\": \"晴れ\", \"temp_c\": 18}<|\"|>}<tool_response|>",
+ "think_markers": [
+  "<|channel>thought",
+  "<channel|>"
+ ],
+ "tool_markers": [
+  "<|tool_call>",
+  "<tool_call|>"
+ ],
+ "images": 0,
+ "chunks": [
+  {
+   "text": "東京",
+   "prompt_tokens": 105,
+   "generation_tokens": 1,
+   "finish_reason": null
+  },
+  {
+   "text": "の",
+   "prompt_tokens": 105,
+   "generation_tokens": 2,
+   "finish_reason": null
+  },
+  {
+   "text": "天気",
+   "prompt_tokens": 105,
+   "generation_tokens": 3,
+   "finish_reason": null
+  },
+  {
+   "text": "は",
+   "prompt_tokens": 105,
+   "generation_tokens": 4,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 105,
+   "generation_tokens": 5,
+   "finish_reason": null
+  },
+  {
+   "text": "晴",
+   "prompt_tokens": 105,
+   "generation_tokens": 6,
+   "finish_reason": null
+  },
+  {
+   "text": "れ",
+   "prompt_tokens": 105,
+   "generation_tokens": 7,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 105,
+   "generation_tokens": 8,
+   "finish_reason": null
+  },
+  {
+   "text": "で",
+   "prompt_tokens": 105,
+   "generation_tokens": 9,
+   "finish_reason": null
+  },
+  {
+   "text": "、",
+   "prompt_tokens": 105,
+   "generation_tokens": 10,
+   "finish_reason": null
+  },
+  {
+   "text": "気温",
+   "prompt_tokens": 105,
+   "generation_tokens": 11,
+   "finish_reason": null
+  },
+  {
+   "text": "は",
+   "prompt_tokens": 105,
+   "generation_tokens": 12,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 105,
+   "generation_tokens": 13,
+   "finish_reason": null
+  },
+  {
+   "text": "1",
+   "prompt_tokens": 105,
+   "generation_tokens": 14,
+   "finish_reason": null
+  },
+  {
+   "text": "8",
+   "prompt_tokens": 105,
+   "generation_tokens": 15,
+   "finish_reason": null
+  },
+  {
+   "text": "度",
+   "prompt_tokens": 105,
+   "generation_tokens": 16,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 105,
+   "generation_tokens": 17,
+   "finish_reason": null
+  },
+  {
+   "text": "です",
+   "prompt_tokens": 105,
+   "generation_tokens": 18,
+   "finish_reason": null
+  },
+  {
+   "text": "。",
+   "prompt_tokens": 105,
+   "generation_tokens": 19,
+   "finish_reason": null
+  },
+  {
+   "text": "",
+   "prompt_tokens": 105,
+   "generation_tokens": 20,
+   "finish_reason": "stop"
+  }
+ ],
+ "result": {
+  "content": "東京の天気は**晴れ**で、気温は**18度**です。",
+  "reasoning": null,
+  "finish": "stop",
+  "tool_calls": []
+ },
+ "vision_loaded": true
+}

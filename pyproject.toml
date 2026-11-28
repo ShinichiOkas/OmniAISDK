@@ -42,6 +42,11 @@ mcp = ["mcp>=2,<3"]
 audio = ["edge-tts>=7", "faster-whisper>=1.1"]
 # プロセス内のローカル LLM（mlx-lm）。Apple Silicon の macOS 専用（他の OS では何も入らない）
 mlx = ["mlx-lm>=0.31; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+# mlx-lm で画像入力も使う（Gemma 4 などの画像を読めるモデル）。依存が重いので [mlx] とは分ける
+mlx-vlm = [
+    "mlx-lm>=0.32; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-vlm>=0.7.12; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
 # Web 取得（readability + markdownify で本文抽出・BeautifulSoup で画像/リンク）
 web = ["beautifulsoup4>=4.12", "markdownify>=0.11", "readability-lxml>=0.8"]
 dev = [
@@ -88,5 +93,5 @@ plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
 # extras [local] の任意依存。CI（dev のみ）では入っていない
-module = ["fastembed", "fastembed.*", "ddgs", "ddgs.*", "markitdown", "markitdown.*", "pypdf", "pypdf.*", "mcp", "mcp.*", "edge_tts", "edge_tts.*", "faster_whisper", "faster_whisper.*", "mlx", "mlx.*", "mlx_lm", "mlx_lm.*", "readability", "readability.*", "trafilatura", "trafilatura.*"]
+module = ["fastembed", "fastembed.*", "ddgs", "ddgs.*", "markitdown", "markitdown.*", "pypdf", "pypdf.*", "mcp", "mcp.*", "edge_tts", "edge_tts.*", "faster_whisper", "faster_whisper.*", "mlx", "mlx.*", "mlx_lm", "mlx_lm.*", "mlx_vlm", "mlx_vlm.*", "readability", "readability.*", "trafilatura", "trafilatura.*"]
 ignore_missing_imports = true

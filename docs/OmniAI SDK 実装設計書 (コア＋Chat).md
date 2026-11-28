@@ -1085,5 +1085,27 @@ Ollama:
 - `mlx-community/gemma-4-e2b-it-4bit`: 読み込み 3.0 秒、約 33 トークン/秒、ピークメモリ 2.7GB。生成・ストリーム・思考の切り分け・`length` を確認（`tests/live/test_live_mlx_lm.py`）。応答の記録は `tests/fixtures/mlx_lm/`
 - `gemma-4-26B-A4B-it` の MLX mxfp4（13GB）: 読み込みはできたが、生成で Metal のメモリ不足（必要 12,790MB に対し GPU の推奨上限 12,124MB）。この Mac では実用にならない
 
-**未対応（次の段で必ず実装する。票 `.pair-agent/requests/2026-11-15-1610-mlx-lm-tools-schema-vision.md`）**: ツール呼び出し・構造化出力・画像入力。いまは `UnsupportedFeatureError`。tokenizer に `tool_call_start` / `tool_call_end` / `tool_parser` があり、画像は mlx-vlm 側の読み込みに切り替える想定
+**未対応だったもの**: ツール呼び出し・構造化出力・画像入力。→ §28 で実装した
 
+## 28. mlx-lm のツール呼び出し・構造化出力・画像入力（2026-11-15）
+
+師匠の指示: 「ツール呼び出しや号増加出力、画像入力は実用上は必要なので、次ステップでは必ず実装する前提で進めて」（号増加出力＝構造化出力）。合意ドキュメント `.pair-agent/agreements/mlx-lm-tools-schema-vision.md`。
+
+| 項目 | 内容 |
+| :--- | :--- |
+| ツール呼び出し | chat template に `tools`（OpenAI 形式）を渡す。生成文のうち tokenizer の `tool_call_start` / `tool_call_end`（Gemma 4 は `<\|tool_call>` / `<tool_call\|>`）で囲まれた部分を `tool_parser` で `{name, arguments}` に戻し、`ToolCall`（id は SDK が採番）にする。ストリームでは区切りが閉じた時点で `tool_call` イベント。区切りがトークンの途中で切れても扱う。終わりの区切りが無いまま生成が終わったら、内側を呼び出しとして解析する。解析できなければ `OmniError`。呼び出しがあれば `finish_reason="tool_calls"` |
+| 往復 | assistant の `tool_calls`（arguments は dict のまま）と `role: tool`（`tool_call_id`・`name`）を chat template に渡す |
+| tool_choice | **Ollama と同じ**（師匠の決定）。`"auto"` / `"none"`（`"none"` はツールを渡さない）。`"required"` と関数名の指定は生成を縛る仕組みが無いので `UnsupportedFeatureError`。組み込みツールも `UnsupportedFeatureError`（ToolRunner での代行を案内） |
+| ツールの区切りを持たないモデル | tools を渡したら `UnsupportedFeatureError`。tools を渡さなければ区切りは解釈せず本文のまま |
+| 構造化出力 | **指示＋事後検査**（師匠の決定）。スキーマ（`normalize_json_schema` 済み）を system に足す（system が無ければ先頭に置く）。受け取った後に、コードフェンスを外して `model_validate_json`。合わなければ `SchemaValidationError`。呼び出しがあれば検査しない（`BaseChatAdapter._finalize` と同じ） |
+| 画像入力 | extras `[mlx-vlm]`（`mlx-lm>=0.32` と `mlx-vlm>=0.7.12`、Apple Silicon の macOS 専用）。`config.json` に `vision_config` があり、mlx-vlm が入っていれば、モデルを **mlx-vlm で読み込む**（テキストだけの要求も同じモデルで処理し、同時に持つのは 1 本のまま）。プロンプトの組み立て・思考・ツールの解析は mlx-lm の tokenizer（`load_tokenizer`）のまま。画像は本文の位置に `{"type": "image"}` を置き、bytes の列を別に渡す |
+| 画像の受け取り方 | bytes / `Path` / ファイルオブジェクト（1 枚 32MB まで）。`UrlRef` / `FileRef` は `UnsupportedFeatureError`（SDK は自動ダウンロードしない）。画像以外のメディアも `UnsupportedFeatureError`。mlx-lm で読み込んだモデルに画像を渡したら `UnsupportedFeatureError`（`[mlx-vlm]` を案内） |
+| mlx-vlm 経路のストリーム | mlx-vlm の文字列は空白の区切りでしか出ない（日本語は最後に一度に届く・実測）。各トークンを mlx-lm の detokenizer に通して流す。mlx-vlm は 1 トークンに 1 件返し、`finish_reason` の入った最後の 1 件は締めくくり（stop なら EOS、length なら直前のトークンの繰り返し・実測）なので足さない |
+| mlx-vlm 経路の温度 | mlx-vlm は指定が無いとモデルの generation_config（Gemma 4 は temperature=1.0）で標本を取る。mlx-lm の経路（既定は貪欲）にそろえ、指定が無ければ 0.0 を渡す |
+| 読み込みの切り替え | `MLXBackend(vision=False)` で、画像を読めるモデルでも mlx-lm で読み込む（画像は使えないがメモリが少ない） |
+
+**探針と実物での確認（2026-11-15・Mac M1 / 16GB・mlx-lm 0.32.2 / mlx-vlm 0.7.12 / mlx 0.32.4・gemma-4-e2b-it-4bit）**:
+- mlx-lm 0.32 の画像対応は muse_spark 系だけ。Gemma 4 は読み込み時に視覚の重みを捨てる → 画像には mlx-vlm が要る
+- mlx-vlm での読み込み 3.8 秒、ピークメモリ 4.2GB（mlx-lm では 2.7GB）。テキストは約 34 トークン/秒（mlx-lm と同等）
+- ツール呼び出し・往復・構造化出力（指示だけで 5/5 件スキーマどおり）・画像（「赤色の正方形と青色の円」）・2 枚の画像の比較を確認
+- 実物テスト `tests/live/test_live_mlx_lm.py`: mlx-lm 経路（`vision=False`）と mlx-vlm 経路の両方でツールと構造化出力、mlx-vlm 経路で画像（日本語が少しずつ流れることも）。応答の記録は `tests/fixtures/mlx_lm/`（`tool_call*` / `tool_roundtrip` / `schema` / `image`）

@@ -1,7 +1,7 @@
 ---
 sprint_id: 875db2c1-3ec1-4d6f-90db-1d0cae6dab37
 version: 1
-status: executing
+status: done
 size: M
 created_at: 2026-11-15T16:03:08+09:00
 updated_at: 2026-11-15T17:00:00+09:00

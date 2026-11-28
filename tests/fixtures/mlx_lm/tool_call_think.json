@@ -1,0 +1,1182 @@
+{
+ "messages": [
+  {
+   "role": "user",
+   "content": "東京の天気を調べて"
+  }
+ ],
+ "think": null,
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "get_weather",
+    "description": "Get current weather for a city",
+    "parameters": {
+     "properties": {
+      "city": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "city"
+     ],
+     "type": "object"
+    }
+   }
+  }
+ ],
+ "prompt": "<bos><|turn>system\n<|think|>\n<|tool>declaration:get_weather{description:<|\"|>Get current weather for a city<|\"|>,parameters:{properties:{city:{type:<|\"|>STRING<|\"|>}},required:[<|\"|>city<|\"|>],type:<|\"|>OBJECT<|\"|>}}<tool|><turn|>\n<|turn>user\n東京の天気を調べて<turn|>\n<|turn>model\n",
+ "think_markers": [
+  "<|channel>thought",
+  "<channel|>"
+ ],
+ "tool_markers": [
+  "<|tool_call>",
+  "<tool_call|>"
+ ],
+ "images": 0,
+ "chunks": [
+  {
+   "text": "<|channel>",
+   "prompt_tokens": 64,
+   "generation_tokens": 1,
+   "finish_reason": null
+  },
+  {
+   "text": "thought",
+   "prompt_tokens": 64,
+   "generation_tokens": 2,
+   "finish_reason": null
+  },
+  {
+   "text": "\n",
+   "prompt_tokens": 64,
+   "generation_tokens": 3,
+   "finish_reason": null
+  },
+  {
+   "text": "Thinking",
+   "prompt_tokens": 64,
+   "generation_tokens": 4,
+   "finish_reason": null
+  },
+  {
+   "text": " Process",
+   "prompt_tokens": 64,
+   "generation_tokens": 5,
+   "finish_reason": null
+  },
+  {
+   "text": ":",
+   "prompt_tokens": 64,
+   "generation_tokens": 6,
+   "finish_reason": null
+  },
+  {
+   "text": "\n\n",
+   "prompt_tokens": 64,
+   "generation_tokens": 7,
+   "finish_reason": null
+  },
+  {
+   "text": "1",
+   "prompt_tokens": 64,
+   "generation_tokens": 8,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 9,
+   "finish_reason": null
+  },
+  {
+   "text": "  ",
+   "prompt_tokens": 64,
+   "generation_tokens": 10,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 64,
+   "generation_tokens": 11,
+   "finish_reason": null
+  },
+  {
+   "text": "Analyze",
+   "prompt_tokens": 64,
+   "generation_tokens": 12,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 13,
+   "finish_reason": null
+  },
+  {
+   "text": " Request",
+   "prompt_tokens": 64,
+   "generation_tokens": 14,
+   "finish_reason": null
+  },
+  {
+   "text": ":**",
+   "prompt_tokens": 64,
+   "generation_tokens": 15,
+   "finish_reason": null
+  },
+  {
+   "text": " The",
+   "prompt_tokens": 64,
+   "generation_tokens": 16,
+   "finish_reason": null
+  },
+  {
+   "text": " user",
+   "prompt_tokens": 64,
+   "generation_tokens": 17,
+   "finish_reason": null
+  },
+  {
+   "text": " asked",
+   "prompt_tokens": 64,
+   "generation_tokens": 18,
+   "finish_reason": null
+  },
+  {
+   "text": " \"",
+   "prompt_tokens": 64,
+   "generation_tokens": 19,
+   "finish_reason": null
+  },
+  {
+   "text": "東京",
+   "prompt_tokens": 64,
+   "generation_tokens": 20,
+   "finish_reason": null
+  },
+  {
+   "text": "の",
+   "prompt_tokens": 64,
+   "generation_tokens": 21,
+   "finish_reason": null
+  },
+  {
+   "text": "天",
+   "prompt_tokens": 64,
+   "generation_tokens": 22,
+   "finish_reason": null
+  },
+  {
+   "text": "気を",
+   "prompt_tokens": 64,
+   "generation_tokens": 23,
+   "finish_reason": null
+  },
+  {
+   "text": "調べて",
+   "prompt_tokens": 64,
+   "generation_tokens": 24,
+   "finish_reason": null
+  },
+  {
+   "text": "\"",
+   "prompt_tokens": 64,
+   "generation_tokens": 25,
+   "finish_reason": null
+  },
+  {
+   "text": " (",
+   "prompt_tokens": 64,
+   "generation_tokens": 26,
+   "finish_reason": null
+  },
+  {
+   "text": "Check",
+   "prompt_tokens": 64,
+   "generation_tokens": 27,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 28,
+   "finish_reason": null
+  },
+  {
+   "text": " weather",
+   "prompt_tokens": 64,
+   "generation_tokens": 29,
+   "finish_reason": null
+  },
+  {
+   "text": " in",
+   "prompt_tokens": 64,
+   "generation_tokens": 30,
+   "finish_reason": null
+  },
+  {
+   "text": " Tokyo",
+   "prompt_tokens": 64,
+   "generation_tokens": 31,
+   "finish_reason": null
+  },
+  {
+   "text": ").",
+   "prompt_tokens": 64,
+   "generation_tokens": 32,
+   "finish_reason": null
+  },
+  {
+   "text": "\n",
+   "prompt_tokens": 64,
+   "generation_tokens": 33,
+   "finish_reason": null
+  },
+  {
+   "text": "2",
+   "prompt_tokens": 64,
+   "generation_tokens": 34,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 35,
+   "finish_reason": null
+  },
+  {
+   "text": "  ",
+   "prompt_tokens": 64,
+   "generation_tokens": 36,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 64,
+   "generation_tokens": 37,
+   "finish_reason": null
+  },
+  {
+   "text": "Identify",
+   "prompt_tokens": 64,
+   "generation_tokens": 38,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 39,
+   "finish_reason": null
+  },
+  {
+   "text": " Intent",
+   "prompt_tokens": 64,
+   "generation_tokens": 40,
+   "finish_reason": null
+  },
+  {
+   "text": ":**",
+   "prompt_tokens": 64,
+   "generation_tokens": 41,
+   "finish_reason": null
+  },
+  {
+   "text": " The",
+   "prompt_tokens": 64,
+   "generation_tokens": 42,
+   "finish_reason": null
+  },
+  {
+   "text": " user",
+   "prompt_tokens": 64,
+   "generation_tokens": 43,
+   "finish_reason": null
+  },
+  {
+   "text": " wants",
+   "prompt_tokens": 64,
+   "generation_tokens": 44,
+   "finish_reason": null
+  },
+  {
+   "text": " to",
+   "prompt_tokens": 64,
+   "generation_tokens": 45,
+   "finish_reason": null
+  },
+  {
+   "text": " know",
+   "prompt_tokens": 64,
+   "generation_tokens": 46,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 47,
+   "finish_reason": null
+  },
+  {
+   "text": " current",
+   "prompt_tokens": 64,
+   "generation_tokens": 48,
+   "finish_reason": null
+  },
+  {
+   "text": " weather",
+   "prompt_tokens": 64,
+   "generation_tokens": 49,
+   "finish_reason": null
+  },
+  {
+   "text": " in",
+   "prompt_tokens": 64,
+   "generation_tokens": 50,
+   "finish_reason": null
+  },
+  {
+   "text": " Tokyo",
+   "prompt_tokens": 64,
+   "generation_tokens": 51,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 52,
+   "finish_reason": null
+  },
+  {
+   "text": "\n",
+   "prompt_tokens": 64,
+   "generation_tokens": 53,
+   "finish_reason": null
+  },
+  {
+   "text": "3",
+   "prompt_tokens": 64,
+   "generation_tokens": 54,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 55,
+   "finish_reason": null
+  },
+  {
+   "text": "  ",
+   "prompt_tokens": 64,
+   "generation_tokens": 56,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 64,
+   "generation_tokens": 57,
+   "finish_reason": null
+  },
+  {
+   "text": "Ex",
+   "prompt_tokens": 64,
+   "generation_tokens": 58,
+   "finish_reason": null
+  },
+  {
+   "text": "amine",
+   "prompt_tokens": 64,
+   "generation_tokens": 59,
+   "finish_reason": null
+  },
+  {
+   "text": " Available",
+   "prompt_tokens": 64,
+   "generation_tokens": 60,
+   "finish_reason": null
+  },
+  {
+   "text": " Tools",
+   "prompt_tokens": 64,
+   "generation_tokens": 61,
+   "finish_reason": null
+  },
+  {
+   "text": ":**",
+   "prompt_tokens": 64,
+   "generation_tokens": 62,
+   "finish_reason": null
+  },
+  {
+   "text": " The",
+   "prompt_tokens": 64,
+   "generation_tokens": 63,
+   "finish_reason": null
+  },
+  {
+   "text": " only",
+   "prompt_tokens": 64,
+   "generation_tokens": 64,
+   "finish_reason": null
+  },
+  {
+   "text": " available",
+   "prompt_tokens": 64,
+   "generation_tokens": 65,
+   "finish_reason": null
+  },
+  {
+   "text": " tool",
+   "prompt_tokens": 64,
+   "generation_tokens": 66,
+   "finish_reason": null
+  },
+  {
+   "text": " is",
+   "prompt_tokens": 64,
+   "generation_tokens": 67,
+   "finish_reason": null
+  },
+  {
+   "text": " `",
+   "prompt_tokens": 64,
+   "generation_tokens": 68,
+   "finish_reason": null
+  },
+  {
+   "text": "get",
+   "prompt_tokens": 64,
+   "generation_tokens": 69,
+   "finish_reason": null
+  },
+  {
+   "text": "_",
+   "prompt_tokens": 64,
+   "generation_tokens": 70,
+   "finish_reason": null
+  },
+  {
+   "text": "weather",
+   "prompt_tokens": 64,
+   "generation_tokens": 71,
+   "finish_reason": null
+  },
+  {
+   "text": "(",
+   "prompt_tokens": 64,
+   "generation_tokens": 72,
+   "finish_reason": null
+  },
+  {
+   "text": "city",
+   "prompt_tokens": 64,
+   "generation_tokens": 73,
+   "finish_reason": null
+  },
+  {
+   "text": ":",
+   "prompt_tokens": 64,
+   "generation_tokens": 74,
+   "finish_reason": null
+  },
+  {
+   "text": " STRING",
+   "prompt_tokens": 64,
+   "generation_tokens": 75,
+   "finish_reason": null
+  },
+  {
+   "text": ")",
+   "prompt_tokens": 64,
+   "generation_tokens": 76,
+   "finish_reason": null
+  },
+  {
+   "text": "`.",
+   "prompt_tokens": 64,
+   "generation_tokens": 77,
+   "finish_reason": null
+  },
+  {
+   "text": "\n",
+   "prompt_tokens": 64,
+   "generation_tokens": 78,
+   "finish_reason": null
+  },
+  {
+   "text": "4",
+   "prompt_tokens": 64,
+   "generation_tokens": 79,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 80,
+   "finish_reason": null
+  },
+  {
+   "text": "  ",
+   "prompt_tokens": 64,
+   "generation_tokens": 81,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 64,
+   "generation_tokens": 82,
+   "finish_reason": null
+  },
+  {
+   "text": "Determine",
+   "prompt_tokens": 64,
+   "generation_tokens": 83,
+   "finish_reason": null
+  },
+  {
+   "text": " Tool",
+   "prompt_tokens": 64,
+   "generation_tokens": 84,
+   "finish_reason": null
+  },
+  {
+   "text": " Usage",
+   "prompt_tokens": 64,
+   "generation_tokens": 85,
+   "finish_reason": null
+  },
+  {
+   "text": ":**",
+   "prompt_tokens": 64,
+   "generation_tokens": 86,
+   "finish_reason": null
+  },
+  {
+   "text": " This",
+   "prompt_tokens": 64,
+   "generation_tokens": 87,
+   "finish_reason": null
+  },
+  {
+   "text": " tool",
+   "prompt_tokens": 64,
+   "generation_tokens": 88,
+   "finish_reason": null
+  },
+  {
+   "text": " is",
+   "prompt_tokens": 64,
+   "generation_tokens": 89,
+   "finish_reason": null
+  },
+  {
+   "text": " perfectly",
+   "prompt_tokens": 64,
+   "generation_tokens": 90,
+   "finish_reason": null
+  },
+  {
+   "text": " suited",
+   "prompt_tokens": 64,
+   "generation_tokens": 91,
+   "finish_reason": null
+  },
+  {
+   "text": " to",
+   "prompt_tokens": 64,
+   "generation_tokens": 92,
+   "finish_reason": null
+  },
+  {
+   "text": " fulfill",
+   "prompt_tokens": 64,
+   "generation_tokens": 93,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 94,
+   "finish_reason": null
+  },
+  {
+   "text": " request",
+   "prompt_tokens": 64,
+   "generation_tokens": 95,
+   "finish_reason": null
+  },
+  {
+   "text": ",",
+   "prompt_tokens": 64,
+   "generation_tokens": 96,
+   "finish_reason": null
+  },
+  {
+   "text": " as",
+   "prompt_tokens": 64,
+   "generation_tokens": 97,
+   "finish_reason": null
+  },
+  {
+   "text": " it",
+   "prompt_tokens": 64,
+   "generation_tokens": 98,
+   "finish_reason": null
+  },
+  {
+   "text": " takes",
+   "prompt_tokens": 64,
+   "generation_tokens": 99,
+   "finish_reason": null
+  },
+  {
+   "text": " a",
+   "prompt_tokens": 64,
+   "generation_tokens": 100,
+   "finish_reason": null
+  },
+  {
+   "text": " city",
+   "prompt_tokens": 64,
+   "generation_tokens": 101,
+   "finish_reason": null
+  },
+  {
+   "text": " name",
+   "prompt_tokens": 64,
+   "generation_tokens": 102,
+   "finish_reason": null
+  },
+  {
+   "text": " and",
+   "prompt_tokens": 64,
+   "generation_tokens": 103,
+   "finish_reason": null
+  },
+  {
+   "text": " returns",
+   "prompt_tokens": 64,
+   "generation_tokens": 104,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 105,
+   "finish_reason": null
+  },
+  {
+   "text": " weather",
+   "prompt_tokens": 64,
+   "generation_tokens": 106,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 107,
+   "finish_reason": null
+  },
+  {
+   "text": "\n",
+   "prompt_tokens": 64,
+   "generation_tokens": 108,
+   "finish_reason": null
+  },
+  {
+   "text": "5",
+   "prompt_tokens": 64,
+   "generation_tokens": 109,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 110,
+   "finish_reason": null
+  },
+  {
+   "text": "  ",
+   "prompt_tokens": 64,
+   "generation_tokens": 111,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 64,
+   "generation_tokens": 112,
+   "finish_reason": null
+  },
+  {
+   "text": "Determine",
+   "prompt_tokens": 64,
+   "generation_tokens": 113,
+   "finish_reason": null
+  },
+  {
+   "text": " Parameters",
+   "prompt_tokens": 64,
+   "generation_tokens": 114,
+   "finish_reason": null
+  },
+  {
+   "text": ":**",
+   "prompt_tokens": 64,
+   "generation_tokens": 115,
+   "finish_reason": null
+  },
+  {
+   "text": " The",
+   "prompt_tokens": 64,
+   "generation_tokens": 116,
+   "finish_reason": null
+  },
+  {
+   "text": " required",
+   "prompt_tokens": 64,
+   "generation_tokens": 117,
+   "finish_reason": null
+  },
+  {
+   "text": " parameter",
+   "prompt_tokens": 64,
+   "generation_tokens": 118,
+   "finish_reason": null
+  },
+  {
+   "text": " is",
+   "prompt_tokens": 64,
+   "generation_tokens": 119,
+   "finish_reason": null
+  },
+  {
+   "text": " `",
+   "prompt_tokens": 64,
+   "generation_tokens": 120,
+   "finish_reason": null
+  },
+  {
+   "text": "city",
+   "prompt_tokens": 64,
+   "generation_tokens": 121,
+   "finish_reason": null
+  },
+  {
+   "text": "`.",
+   "prompt_tokens": 64,
+   "generation_tokens": 122,
+   "finish_reason": null
+  },
+  {
+   "text": " The",
+   "prompt_tokens": 64,
+   "generation_tokens": 123,
+   "finish_reason": null
+  },
+  {
+   "text": " user",
+   "prompt_tokens": 64,
+   "generation_tokens": 124,
+   "finish_reason": null
+  },
+  {
+   "text": " specified",
+   "prompt_tokens": 64,
+   "generation_tokens": 125,
+   "finish_reason": null
+  },
+  {
+   "text": " \"",
+   "prompt_tokens": 64,
+   "generation_tokens": 126,
+   "finish_reason": null
+  },
+  {
+   "text": "東京",
+   "prompt_tokens": 64,
+   "generation_tokens": 127,
+   "finish_reason": null
+  },
+  {
+   "text": "\"",
+   "prompt_tokens": 64,
+   "generation_tokens": 128,
+   "finish_reason": null
+  },
+  {
+   "text": " (",
+   "prompt_tokens": 64,
+   "generation_tokens": 129,
+   "finish_reason": null
+  },
+  {
+   "text": "Tokyo",
+   "prompt_tokens": 64,
+   "generation_tokens": 130,
+   "finish_reason": null
+  },
+  {
+   "text": ").",
+   "prompt_tokens": 64,
+   "generation_tokens": 131,
+   "finish_reason": null
+  },
+  {
+   "text": "\n",
+   "prompt_tokens": 64,
+   "generation_tokens": 132,
+   "finish_reason": null
+  },
+  {
+   "text": "6",
+   "prompt_tokens": 64,
+   "generation_tokens": 133,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 134,
+   "finish_reason": null
+  },
+  {
+   "text": "  ",
+   "prompt_tokens": 64,
+   "generation_tokens": 135,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 64,
+   "generation_tokens": 136,
+   "finish_reason": null
+  },
+  {
+   "text": "Construct",
+   "prompt_tokens": 64,
+   "generation_tokens": 137,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 138,
+   "finish_reason": null
+  },
+  {
+   "text": " Tool",
+   "prompt_tokens": 64,
+   "generation_tokens": 139,
+   "finish_reason": null
+  },
+  {
+   "text": " Call",
+   "prompt_tokens": 64,
+   "generation_tokens": 140,
+   "finish_reason": null
+  },
+  {
+   "text": ":**",
+   "prompt_tokens": 64,
+   "generation_tokens": 141,
+   "finish_reason": null
+  },
+  {
+   "text": " Call",
+   "prompt_tokens": 64,
+   "generation_tokens": 142,
+   "finish_reason": null
+  },
+  {
+   "text": " `",
+   "prompt_tokens": 64,
+   "generation_tokens": 143,
+   "finish_reason": null
+  },
+  {
+   "text": "get",
+   "prompt_tokens": 64,
+   "generation_tokens": 144,
+   "finish_reason": null
+  },
+  {
+   "text": "_",
+   "prompt_tokens": 64,
+   "generation_tokens": 145,
+   "finish_reason": null
+  },
+  {
+   "text": "weather",
+   "prompt_tokens": 64,
+   "generation_tokens": 146,
+   "finish_reason": null
+  },
+  {
+   "text": "`",
+   "prompt_tokens": 64,
+   "generation_tokens": 147,
+   "finish_reason": null
+  },
+  {
+   "text": " with",
+   "prompt_tokens": 64,
+   "generation_tokens": 148,
+   "finish_reason": null
+  },
+  {
+   "text": " `",
+   "prompt_tokens": 64,
+   "generation_tokens": 149,
+   "finish_reason": null
+  },
+  {
+   "text": "city",
+   "prompt_tokens": 64,
+   "generation_tokens": 150,
+   "finish_reason": null
+  },
+  {
+   "text": "=\"",
+   "prompt_tokens": 64,
+   "generation_tokens": 151,
+   "finish_reason": null
+  },
+  {
+   "text": "東京",
+   "prompt_tokens": 64,
+   "generation_tokens": 152,
+   "finish_reason": null
+  },
+  {
+   "text": "\"",
+   "prompt_tokens": 64,
+   "generation_tokens": 153,
+   "finish_reason": null
+  },
+  {
+   "text": "`.",
+   "prompt_tokens": 64,
+   "generation_tokens": 154,
+   "finish_reason": null
+  },
+  {
+   "text": "\n",
+   "prompt_tokens": 64,
+   "generation_tokens": 155,
+   "finish_reason": null
+  },
+  {
+   "text": "7",
+   "prompt_tokens": 64,
+   "generation_tokens": 156,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 157,
+   "finish_reason": null
+  },
+  {
+   "text": "  ",
+   "prompt_tokens": 64,
+   "generation_tokens": 158,
+   "finish_reason": null
+  },
+  {
+   "text": "**",
+   "prompt_tokens": 64,
+   "generation_tokens": 159,
+   "finish_reason": null
+  },
+  {
+   "text": "Format",
+   "prompt_tokens": 64,
+   "generation_tokens": 160,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 161,
+   "finish_reason": null
+  },
+  {
+   "text": " Output",
+   "prompt_tokens": 64,
+   "generation_tokens": 162,
+   "finish_reason": null
+  },
+  {
+   "text": ":**",
+   "prompt_tokens": 64,
+   "generation_tokens": 163,
+   "finish_reason": null
+  },
+  {
+   "text": " Generate",
+   "prompt_tokens": 64,
+   "generation_tokens": 164,
+   "finish_reason": null
+  },
+  {
+   "text": " the",
+   "prompt_tokens": 64,
+   "generation_tokens": 165,
+   "finish_reason": null
+  },
+  {
+   "text": " appropriate",
+   "prompt_tokens": 64,
+   "generation_tokens": 166,
+   "finish_reason": null
+  },
+  {
+   "text": " tool",
+   "prompt_tokens": 64,
+   "generation_tokens": 167,
+   "finish_reason": null
+  },
+  {
+   "text": " call",
+   "prompt_tokens": 64,
+   "generation_tokens": 168,
+   "finish_reason": null
+  },
+  {
+   "text": " JSON",
+   "prompt_tokens": 64,
+   "generation_tokens": 169,
+   "finish_reason": null
+  },
+  {
+   "text": ".",
+   "prompt_tokens": 64,
+   "generation_tokens": 170,
+   "finish_reason": null
+  },
+  {
+   "text": "<channel|>",
+   "prompt_tokens": 64,
+   "generation_tokens": 171,
+   "finish_reason": null
+  },
+  {
+   "text": "<|tool_call>",
+   "prompt_tokens": 64,
+   "generation_tokens": 172,
+   "finish_reason": null
+  },
+  {
+   "text": "call",
+   "prompt_tokens": 64,
+   "generation_tokens": 173,
+   "finish_reason": null
+  },
+  {
+   "text": ":",
+   "prompt_tokens": 64,
+   "generation_tokens": 174,
+   "finish_reason": null
+  },
+  {
+   "text": "get",
+   "prompt_tokens": 64,
+   "generation_tokens": 175,
+   "finish_reason": null
+  },
+  {
+   "text": "_",
+   "prompt_tokens": 64,
+   "generation_tokens": 176,
+   "finish_reason": null
+  },
+  {
+   "text": "weather",
+   "prompt_tokens": 64,
+   "generation_tokens": 177,
+   "finish_reason": null
+  },
+  {
+   "text": "{",
+   "prompt_tokens": 64,
+   "generation_tokens": 178,
+   "finish_reason": null
+  },
+  {
+   "text": "city",
+   "prompt_tokens": 64,
+   "generation_tokens": 179,
+   "finish_reason": null
+  },
+  {
+   "text": ":",
+   "prompt_tokens": 64,
+   "generation_tokens": 180,
+   "finish_reason": null
+  },
+  {
+   "text": "<|\"|>",
+   "prompt_tokens": 64,
+   "generation_tokens": 181,
+   "finish_reason": null
+  },
+  {
+   "text": "東京",
+   "prompt_tokens": 64,
+   "generation_tokens": 182,
+   "finish_reason": null
+  },
+  {
+   "text": "<|\"|>",
+   "prompt_tokens": 64,
+   "generation_tokens": 183,
+   "finish_reason": null
+  },
+  {
+   "text": "}",
+   "prompt_tokens": 64,
+   "generation_tokens": 184,
+   "finish_reason": null
+  },
+  {
+   "text": "<tool_call|>",
+   "prompt_tokens": 64,
+   "generation_tokens": 185,
+   "finish_reason": null
+  },
+  {
+   "text": "",
+   "prompt_tokens": 64,
+   "generation_tokens": 186,
+   "finish_reason": "stop"
+  }
+ ],
+ "tool_parses": {
+  "call:get_weather{city:<|\"|>東京<|\"|>}": [
+   {
+    "name": "get_weather",
+    "arguments": {
+     "city": "東京"
+    }
+   }
+  ]
+ },
+ "result": {
+  "content": "",
+  "reasoning": "Thinking Process:\n\n1.  **Analyze the Request:** The user asked \"東京の天気を調べて\" (Check the weather in Tokyo).\n2.  **Identify the Intent:** The user wants to know the current weather in Tokyo.\n3.  **Examine Available Tools:** The only available tool is `get_weather(city: STRING)`.\n4.  **Determine Tool Usage:** This tool is perfectly suited to fulfill the request, as it takes a city name and returns the weather.\n5.  **Determine Parameters:** The required parameter is `city`. The user specified \"東京\" (Tokyo).\n6.  **Construct the Tool Call:** Call `get_weather` with `city=\"東京\"`.\n7.  **Format the Output:** Generate the appropriate tool call JSON.",
+  "finish": "tool_calls",
+  "tool_calls": [
+   {
+    "name": "get_weather",
+    "arguments": {
+     "city": "東京"
+    },
+    "provider_state": {}
+   }
+  ]
+ },
+ "vision_loaded": true
+}
